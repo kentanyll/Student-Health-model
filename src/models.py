@@ -77,7 +77,7 @@ def auto_tune(X,y,model_class, tuning_params:dict = None, cv=None , n_trials=50)
     return study
     
 
-def train_pipline(X,y,model_class, model_params:dict = None, cv=None, X_test=None, seed:int = None):
+def train_pipeline(X,y,model_class, model_params:dict = None, cv=None, X_test=None, seed:int = None):
     """
     Train a model either with cross-validation (returns OOF preds) or on the full
     data for test-set prediction, depending on whether cv or X_test is given.

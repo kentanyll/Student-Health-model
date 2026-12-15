@@ -33,7 +33,7 @@ LGBM_PARAMS = {
     "min_child_samples": ("int", 10, 50),
     "reg_alpha": ("float", 1e-4, 1.0, True),
     "reg_lambda": ("float", 1e-4, 1.0, True),
-    'verbose':-1,
+    'verbose':0,
 }
 
 XGB_PARAMS = {
