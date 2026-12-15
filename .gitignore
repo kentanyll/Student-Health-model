@@ -1,5 +1,7 @@
-src/__pycache__/
-probas/
-preds/
-plots/
-.venv/
+/src/__pycache__
+/probas/
+/preds/
+/plots
+/.venv
+df_FE_test.csv
+df_FE_train.csv
