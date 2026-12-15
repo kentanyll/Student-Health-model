@@ -77,7 +77,7 @@ def auto_tune(X,y,model_class, tuning_params:dict = None, cv=None , n_trials=50)
     return study
     
 
-def train_pipline(X,y,model_class, model_params:dict = None, cv=None, X_test=None):
+def train_pipline(X,y,model_class, model_params:dict = None, cv=None, X_test=None, seed:int = None):
     """
     Train a model either with cross-validation (returns OOF preds) or on the full
     data for test-set prediction, depending on whether cv or X_test is given.
@@ -101,7 +101,7 @@ def train_pipline(X,y,model_class, model_params:dict = None, cv=None, X_test=Non
         models = {
             "RealMLP_TD_Classifier": RealMLP_TD_Classifier(
                 device='cpu',
-                random_state=42,
+                random_state=seed,
                 n_cv=1,
                 n_refit=0,  
                 verbosity=0,
@@ -110,24 +110,24 @@ def train_pipline(X,y,model_class, model_params:dict = None, cv=None, X_test=Non
             ),
             "TabM_D_Classifier": TabM_D_Classifier(
                 device='cpu',
-                random_state=42,
+                random_state=seed,
                 n_cv=1,
                 n_refit=0,
                 verbosity=0,
 
             ),
             "ExtraTreesClassifier": ExtraTreesClassifier(
-                random_state=42,
+                random_state=seed,
                 verbose=0,
             ),
 
             "LGBMClassifier": LGBMClassifier(
-                random_state=42,
+                random_state=seed,
                 verbose=0
             ),
 
             "XGBClassifier": XGBClassifier(
-                random_state=42,
+                random_state=seed,
                 eval_metric='mlogloss',
                 verbosity=0
             )
@@ -193,7 +193,8 @@ def train_pipline(X,y,model_class, model_params:dict = None, cv=None, X_test=Non
 
 def stacking_ensemble(oof_probas_list, y, 
                       test_probas_list, 
-                      meta_model=None):
+                      meta_model=None,
+                      seed:int = None):
     """
     Fit a meta-model on stacked out-of-fold probabilities and predict on the stacked test probabilities.
 
@@ -215,7 +216,7 @@ def stacking_ensemble(oof_probas_list, y,
         meta_model = LogisticRegression(
             max_iter=1000,
             C=1.0,
-            random_state=42
+            random_state=seed
         )
 
     meta_model.fit(meta_train, y)
